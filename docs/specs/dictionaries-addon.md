@@ -603,7 +603,11 @@ The minimum validation contract is:
   (`enu` and `eng`) keys can also join two words with a hyphen, slash, or
   ampersand (`AT&T`, `km/h`), because the engine loads them; they carry the
   warning below. Other hyphens, slashes, and ampersands stay invalid; and
-- SPR structure is validated. Per-language phoneme-symbol legality (for
+- SPR structure is validated, and an SPR may not contain whitespace
+  (`sprWhitespace`): the engine then reads it as text, crash words included,
+  and the proprietary engine dies with an access violation on
+  `` `[.1kwi caesure] `` (measured 2026-12-24). No SPR in the community's,
+  Alt's or OpenEVV's sets has whitespace. Per-language phoneme-symbol legality (for
   example, rejecting lowercase `j` in American English) is planned follow-up
   work using the manual's SPR tables
   ([#64](https://github.com/akj/EloquenceDictionaryManager/issues/64)), and

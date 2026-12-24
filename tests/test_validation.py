@@ -231,6 +231,7 @@ def test_length_limit_messages_name_the_limit_and_the_length() -> None:
 	[
 		("`[abc", ValidationCode.SPR_UNCLOSED),
 		("`[]", ValidationCode.SPR_EMPTY),
+		("`[.1kwi nwa]", ValidationCode.SPR_WHITESPACE),
 		("`[.abc]", ValidationCode.SPR_PRIMARY_STRESS_REQUIRED),
 		("`[.1a.'b]", ValidationCode.SPR_QUOTE_INVALID),
 		("`[.1a.'abc']", ValidationCode.SPR_QUOTE_INVALID),

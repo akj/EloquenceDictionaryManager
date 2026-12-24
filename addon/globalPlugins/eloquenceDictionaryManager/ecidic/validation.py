@@ -50,6 +50,7 @@ class ValidationCode(str, Enum):
 	VALUE_TOO_LONG = "valueTooLong"
 	SPR_UNCLOSED = "sprUnclosed"
 	SPR_EMPTY = "sprEmpty"
+	SPR_WHITESPACE = "sprWhitespace"
 	SPR_QUOTE_INVALID = "sprQuoteInvalid"
 	SPR_PRIMARY_STRESS_REQUIRED = "sprPrimaryStressRequired"
 	ANNOTATION_INVALID = "annotationInvalid"
@@ -339,6 +340,12 @@ def _spr_issues(value: str) -> list[ValidationIssue]:
 			# Translators: SPR validation error when a phonetic string contains no symbols.
 			message = _("The phonetic string cannot be empty.")
 			issues.append(_issue(ValidationCode.SPR_EMPTY, Field.VALUE, message))
+		if any(character.isspace() for character in body):
+			# The engine then reads the string as text, crash words included: the proprietary engine
+			# dies with an access violation on `[.1kwi caesure].
+			# Translators: SPR validation error when a phonetic string contains a space.
+			message = _("A phonetic string cannot contain spaces.")
+			issues.append(_issue(ValidationCode.SPR_WHITESPACE, Field.VALUE, message))
 		quote_parts = body.split("'")
 		if len(quote_parts) % 2 == 0 or any(
 			len(quote_parts[index]) != 2 for index in range(1, len(quote_parts), 2)

@@ -450,6 +450,14 @@ An SPR is *"enclosed in square brackets `[]` and preceded by a backquote"*
   `heim` → `` `[h'aj'm] `` (tts.txt:3820–3821).
 - Invalid SPR ⇒ spelled out character-by-character, never errors the load
   (tts.txt:3793–3794, 3822).
+- **Whitespace [engine]:** an SPR with a space in it is read as text, crash words
+  included. On 2026-12-24 an `enumain.dic` entry `` zqkey<TAB>`[.1kwi caesure] ``
+  ended the 32-bit proprietary engine with access violation 0xC0000005 when the word
+  was spoken (fastfinge/eloquence_64's `EciEngine`, one child process per case), as
+  did previewing the same text. None of the 217,354 SPRs in the community's, Alt's and
+  OpenEVV's sets (heads 5abbb1c, 945feff, 7ffd754) and EDM's bundle contains
+  whitespace or a non-ASCII character, and none is unclosed. EDM rejects whitespace
+  (`sprWhitespace`).
 
 Real examples: `ribcage<TAB>`[r1Ib.2keJ]`, `postfix<TAB>`[.1post.2fIks]`,
 `WYSIWYG<TAB>`[1wI0zi0wIg]`, `UConn<TAB>`[2yu1kan]` (tts.txt:388–390, data files).

@@ -20,6 +20,7 @@
 		"valueTooLong": "The value is longer than 512 bytes after encoding in the voice's code page. Eloquence rejects a whole file that contains such an entry.",
 		"sprUnclosed": "An SPR opened with `[ has no closing ] before the next `[ or the end of the value.",
 		"sprEmpty": "An SPR has nothing between `[ and ].",
+		"sprWhitespace": "An SPR contains whitespace. The engine then reads it as text, and the proprietary engine crashes on some, such as `[.1kwi caesure].",
 		"sprQuoteInvalid": "An SPR has an unmatched apostrophe, or a quoted symbol that is not exactly two characters.",
 		"sprPrimaryStressRequired": "An SPR with more than one syllable has no primary stress marker 1.",
 		"annotationInvalid": "The value has a backquote that does not begin one of three permitted forms. An SPR (`[) must start the value or follow whitespace. An emphasis code (`00, or one digit `0 to `4 not followed by another digit) must start the value or follow whitespace, and must be followed by whitespace. A spelling-mode code (`ts0 to `ts3, not followed by another digit) may be followed directly by text. `ts1 to `ts3 may appear anywhere, but `ts0 must start the value or follow whitespace, because the engines ignore a `ts0 glued to the text before it and spelling then carries on into the next utterance. Whitespace means ASCII whitespace: the engines treat a no-break space as text. Every other backquote, such as a pause, voice, volume or language code, is invalid in every slot, because it can silence or change speech after the word.",
@@ -114,6 +115,7 @@
 
 		{"voice": "enu", "slot": "main", "key": "word", "value": "`[abc", "expected": "sprUnclosed"},
 		{"voice": "enu", "slot": "main", "key": "word", "value": "`[]", "expected": "sprEmpty"},
+		{"voice": "enu", "slot": "main", "key": "word", "value": "`[.1kwi nwa]", "expected": "sprWhitespace", "note": "No SPR in the community's, Alt's or OpenEVV's sets contains whitespace."},
 		{"voice": "enu", "slot": "main", "key": "word", "value": "`[.1a.'b]", "expected": "sprQuoteInvalid"},
 		{"voice": "enu", "slot": "main", "key": "word", "value": "`[.1a.'abc']", "expected": "sprQuoteInvalid"},
 		{"voice": "deu", "slot": "main", "key": "heim", "value": "`[h'aj'm]", "expected": "valid", "note": "Two-character symbols are quoted with apostrophes. One syllable needs no stress marker."},
