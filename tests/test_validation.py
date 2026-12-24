@@ -283,6 +283,8 @@ def test_exact_word_values_allow_phonetic_emphasis_and_spelling_codes(value: str
 		"`ts10 word `ts0",
 		"`ts2ABC`ts0 text",
 		"`ts1 abc`ts0",
+		"`ts1 abc\xa0`ts0",
+		"`1\xa0can",
 		"word`ts0",
 		"word `",
 		"`",

@@ -99,8 +99,13 @@ _ENGLISH_ABBREVIATION_SEPARATOR = re.compile(r"\.-?|[-/&]")
 
 # The backquote codes a value may carry: a phonetic string, an emphasis code, or a spelling-mode
 # code. Any other annotation, such as a pause, voice, volume or language code, can silence or
-# derail speech well past the word, so it makes the entry invalid.
-_ANNOTATION = re.compile(r"`(?:(?P<spr>\[)|(?P<emphasis>00|[0-4])(?=\s)|ts(?P<spelling>[0-3])(?!\d))")
+# derail speech well past the word, so it makes the entry invalid. Whitespace here means ASCII
+# whitespace: the engines ignore a code after a no-break space, which a Unicode \s accepts.
+_ANNOTATION = re.compile(
+	r"`(?:(?P<spr>\[)|(?P<emphasis>00|[0-4])(?=\s)|ts(?P<spelling>[0-3])(?!\d))",
+	re.ASCII,
+)
+_ASCII_WHITESPACE = frozenset(" \t\n\r\v\f")
 
 
 class EntryValidationError(ValueError):
@@ -369,7 +374,7 @@ def _annotation_issues(value: str) -> list[ValidationIssue]:
 	position = value.find("`")
 	while position >= 0:
 		match = _ANNOTATION.match(value, position)
-		after_space = position == 0 or value[position - 1].isspace()
+		after_space = position == 0 or value[position - 1] in _ASCII_WHITESPACE
 		if match is None or (match["spelling"] in (None, "0") and not after_space):
 			message = _(
 				# Translators: Validation error when the pronunciation contains a backquote code that is not allowed. It names the codes without their symbols so that speech reads it in full. 0, 4, 00, ts0 and ts3 are literal codes and must not be translated.

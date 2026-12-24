@@ -571,6 +571,10 @@ The minimum validation contract is:
     `` `ts1 `` to `` `ts3 `` must turn it off with `` `ts0 `` before it ends
     (`spellingModeUnclosed`).
 
+  Whitespace here means ASCII whitespace. The engines treat a no-break space as
+  text, so a `` `ts0 `` after one does not turn spelling off, and an emphasis
+  code before one is read out.
+
   The engine accepts any annotation in an Exact word value, and it reads a
   dictionary value's codes whatever a synth's backquote voice tags setting
   says: that setting changes only spoken text. The ECI manual describes a pause
@@ -663,9 +667,10 @@ or implement the preview method, and never switches synths temporarily.
 #### Preview method
 
 The preview method is an optional part of directory contract version 1. A
-synth that supports it lets EDM preview a pronunciation exactly as a dictionary
-entry would say it, without the user turning on backquote voice tags. No synth
-implements it yet.
+synth that supports it lets EDM preview a pronunciation with its phonetic
+strings and other permitted codes, without the user turning on backquote voice
+tags. No
+released synth implements it yet.
 
 - The synth driver object has a callable attribute `previewEciPronunciation`
   that takes one `str`: a pronunciation exactly as it appears after the tab in
@@ -677,6 +682,11 @@ implements it yet.
   [Validation](#validation) itself: SPRs, emphasis codes and spelling-mode
   codes in the permitted positions are honoured for this utterance only, and
   every other backquote becomes a space.
+- The engine expands a dictionary entry without the synth's text fixes, so the
+  synth keeps them out of phonetic strings and applies them only to the text
+  between codes. That text is still looked up in the loaded dictionaries, so a
+  value containing a word that has its own entry, or text the fixes change, may
+  sound different from the saved entry.
 - Afterwards, no setting or engine state has changed, and spelling mode is off.
 
 ## Overlay export and import

@@ -527,7 +527,12 @@ followed by a separate second utterance. The PCM was measured, not listened to.
 
 `` `[.1Ar.0min] ``, `` `1 can `` and `` `00 marker `` each change the audio the way their
 form promises. An emphasis code not followed by whitespace (`` `1can ``) and `` `ts10 ``
-are read as garbage, not as the code.
+are read as garbage, not as the code. A no-break space (U+00A0, 0xA0 in Windows-1252) is
+not whitespace to any of the three engines: re-measured on 2026-12-24 with OpenEVV
+main@7ffd7549 and ReLoq C 2.7.0, `` `ts1 abc``NBSP``ts0 delta echo `` ran longer than
+the same value with no `` `ts0 `` at all (39,028 against 29,282 samples on OpenEVV,
+with the proprietary engine and ReLoq C alike), and `` `1``NBSP``can do `` more than
+doubled `` `1 can do ``. So whitespace in the rule below means ASCII whitespace.
 
 So EDM's validator allows only the three forms curators use, and every other backquote
 makes the entry invalid (`annotationInvalid`) in every slot:
